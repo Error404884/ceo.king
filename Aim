@@ -1,0 +1,35 @@
+-- Create a new ScreenGui and insert it into the PlayerGui
+local Player = game.Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "CrosshairGui"
+ScreenGui.ResetOnSpawn = false -- The GUI will stay on the screen when the player respawns
+ScreenGui.Parent = PlayerGui
+
+-- Create the Crosshair Frame
+local Crosshair = Instance.new("Frame")
+Crosshair.Name = "Crosshair"
+Crosshair.BackgroundTransparency = 1 -- Make the background transparent
+Crosshair.BorderSizePixel = 0
+Crosshair.Size = UDim2.new(0, 30, 0, 30) -- Adjust the size here (30x30 pixels)
+Crosshair.Position = UDim2.new(0.5, -15, 0.5, -15) -- Center the frame
+Crosshair.Parent = ScreenGui
+
+-- Create the UICorner to make the frame circular
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(1, 0) -- Use a radius of 1 to create a perfect circle
+UICorner.Parent = Crosshair
+
+-- Create the white circular part
+local Circle = Instance.new("Frame")
+Circle.Name = "Circle"
+Circle.BackgroundColor3 = Color3.new(1, 1, 1) -- Set the color to white
+Circle.BorderSizePixel = 0
+Circle.Size = UDim2.new(1, 0, 1, 0) -- Fill the parent frame
+Circle.Position = UDim2.new(0.5, 0, 0.5, 0)
+Circle.Parent = Crosshair
+
+-- This line makes the background of the Circle frame transparent,
+-- so only the UICorner effect is visible
+Circle.BackgroundTransparency = 0
